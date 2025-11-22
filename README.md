@@ -7,10 +7,12 @@ A VPN alternative built on torrent protocol technology with military-grade encry
 - 🔐 Military-grade encryption (AES-256-GCM, RSA-4096)
 - 🌐 Custom torrent-based protocol for peer-to-peer VPN connections
 - 🖥️ Cross-platform support (Windows, macOS, Linux)
+- 🍎 **Native macOS app** with menu bar, notifications, and keyboard shortcuts
 - 🔒 Full disk encryption for servers
 - 📦 Encrypted credential export/import (.CTRU format)
 - 🚀 Automated Debian server provisioning
 - 🔑 Certificate-based authentication
+- 📱 Universal binary (Intel + Apple Silicon)
 
 ## Architecture
 
@@ -47,6 +49,22 @@ python3 provision_server.py --host <server-ip>
 ```
 
 ### 2. Client Setup
+
+#### macOS (Recommended - Native App)
+
+```bash
+# Build macOS application
+cd client
+./scripts/build-mac.sh
+
+# Or install pre-built DMG
+open build/TorrentVPN-0.1.0.dmg
+# Drag to Applications folder
+```
+
+**[📖 Complete macOS Installation Guide](docs/MAC_INSTALL.md)**
+
+#### All Platforms (Development)
 
 ```bash
 # Install client
