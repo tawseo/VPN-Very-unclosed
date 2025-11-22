@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TorrentVPN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🔒 TorrentVPN</h1>
+      <p class="subtitle">Decentralized VPN Alternative</p>
+    </header>
+
+    <main>
+      <div class="status-panel">
+        <div id="status" class="status disconnected">
+          <span class="status-icon">●</span>
+          <span id="status-text">Disconnected</span>
+        </div>
+        <div class="status-details">
+          <div class="detail">
+            <span class="label">Server:</span>
+            <span id="server">-</span>
+          </div>
+          <div class="detail">
+            <span class="label">Username:</span>
+            <span id="username">-</span>
+          </div>
+          <div class="detail">
+            <span class="label">Received:</span>
+            <span id="bytes-rx">0 B</span>
+          </div>
+          <div class="detail">
+            <span class="label">Sent:</span>
+            <span id="bytes-tx">0 B</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btn-connect" class="btn btn-primary">Connect</button>
+        <button id="btn-disconnect" class="btn btn-secondary" disabled>Disconnect</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="connection">Connection</button>
+        <button class="tab" data-tab="provision">Provision Server</button>
+        <button class="tab" data-tab="import">Import CTRU</button>
+      </div>
+
+      <div class="tab-content">
+        <div id="tab-connection" class="tab-panel active">
+          <h3>Connection Settings</h3>
+          <form id="connection-form">
+            <div class="form-group">
+              <label for="server-host">Server Host:</label>
+              <input type="text" id="server-host" placeholder="vpn.example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="server-port">Server Port:</label>
+              <input type="number" id="server-port" value="8443" required>
+            </div>
+          </form>
+        </div>
+
+        <div id="tab-provision" class="tab-panel">
+          <h3>Provision New Server</h3>
+          <form id="provision-form">
+            <div class="form-group">
+              <label for="provision-host">Server IP:</label>
+              <input type="text" id="provision-host" placeholder="192.168.1.100" required>
+            </div>
+            <div class="form-group">
+              <label for="provision-username">Username:</label>
+              <input type="text" id="provision-username" placeholder="Create a username" required>
+            </div>
+            <div class="form-group">
+              <label for="provision-password">Password:</label>
+              <input type="password" id="provision-password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Provision Server</button>
+          </form>
+        </div>
+
+        <div id="tab-import" class="tab-panel">
+          <h3>Import CTRU File</h3>
+          <form id="import-form">
+            <div class="form-group">
+              <label for="ctru-file">CTRU File:</label>
+              <input type="file" id="ctru-file" accept=".ctru" required>
+            </div>
+            <div class="form-group">
+              <label for="ctru-password">Password:</label>
+              <input type="password" id="ctru-password" placeholder="Enter decryption password" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Import</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="log" class="log-panel">
+        <h4>Activity Log</h4>
+        <div id="log-content"></div>
+      </div>
+    </main>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+# Credentials and secrets
+*.ctru
+*.key
+*.pem
+*.crt
+*.p12
+.env
+secrets/
+credentials/
+
+# Build outputs
+/server/bin/
+/client/dist/
+/client/build/
+*.exe
+*.app
+*.deb
+*.rpm
+
+# Dependencies
+node_modules/
+vendor/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Test coverage
+coverage/
+*.cover
+.coverage
+
+# Temporary files
+*.tmp
+tmp/
+temp/
